@@ -2,9 +2,10 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { AgentCard } from "@/components/agent-card";
-import { agents } from "@/lib/agents";
+import { listAgents } from "@/lib/agents";
 
-export default function Home() {
+export default async function Home() {
+  const agents = await listAgents();
   return (
     <>
       <SiteHeader />

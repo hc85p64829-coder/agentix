@@ -1,2 +1,24 @@
-import { ArrowUp, Paperclip, Sparkles } from "lucide-react"; import { SiteHeader } from "@/components/site-header";
-export default function Workspace(){return <><SiteHeader/><main className="mx-auto flex min-h-[calc(100vh-64px)] max-w-7xl flex-col px-6 py-10"><div><p className="text-sm text-blue-400">Workspace</p><h1 className="mt-1 text-2xl font-semibold">Good evening, Marc.</h1></div><div className="mx-auto mt-16 w-full max-w-2xl text-center"><div className="mx-auto grid h-12 w-12 place-items-center rounded-xl bg-blue-500/15 text-blue-400"><Sparkles/></div><h2 className="mt-5 text-2xl font-semibold">What can we help you move forward?</h2><p className="mt-2 text-sm text-zinc-500">Choose an agent, add context, and turn a goal into done work.</p><div className="panel mt-8 rounded-2xl p-3 text-left"><textarea className="h-24 w-full resize-none bg-transparent p-3 text-sm outline-none placeholder:text-zinc-600" placeholder="Describe what you need done…"/><div className="flex justify-between"><button className="rounded-lg p-2 text-zinc-500 hover:bg-white/5"><Paperclip className="h-4 w-4"/></button><button className="rounded-lg bg-blue-500 p-2 text-white"><ArrowUp className="h-4 w-4"/></button></div></div></div></main></>}
+import { redirect } from "next/navigation";
+import { SiteHeader } from "@/components/site-header";
+import { WorkspaceShell } from "@/components/workspace-shell";
+import { getMyAgents } from "@/lib/agents";
+import { getCurrentProfile, getCurrentUser } from "@/lib/profile";
+import { createClient } from "@/lib/supabase/server";
+
+export default async function Workspace() {
+  const supabase = await createClient();
+  if (supabase) {
+    const user = await getCurrentUser();
+    if (!user) redirect("/login");
+  }
+
+  const [agents, profile] = await Promise.all([getMyAgents(), getCurrentProfile()]);
+  const userName = profile?.name || profile?.email?.split("@")[0] || "there";
+
+  return (
+    <>
+      <SiteHeader />
+      <WorkspaceShell agents={agents} userName={userName} />
+    </>
+  );
+}

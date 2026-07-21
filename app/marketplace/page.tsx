@@ -1,2 +1,17 @@
-import { SiteHeader } from "@/components/site-header"; import { AgentCard } from "@/components/agent-card"; import { agents } from "@/lib/agents";
-export default function Marketplace() { return <><SiteHeader/><main className="mx-auto max-w-7xl px-6 py-16"><p className="text-sm text-blue-400">Marketplace</p><h1 className="mt-2 text-4xl font-semibold tracking-tight">Find an agent for anything.</h1><div className="mt-8 flex flex-wrap gap-2">{["All agents","Real Estate"].map((x,i)=><button key={x} className={`rounded-full border px-3 py-1.5 text-sm ${i===0?"border-blue-400 bg-blue-500/15 text-blue-300":"border-white/10 text-zinc-400"}`}>{x}</button>)}</div><div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{agents.map(agent=><AgentCard key={agent.id} agent={agent}/>)}</div></main></> }
+import { SiteHeader } from "@/components/site-header";
+import { MarketplaceBrowser } from "@/components/marketplace-browser";
+import { listAgents, getCategories } from "@/lib/agents";
+
+export default async function Marketplace() {
+  const [agents, categories] = await Promise.all([listAgents(), getCategories()]);
+  return (
+    <>
+      <SiteHeader />
+      <main className="mx-auto max-w-7xl px-6 py-16">
+        <p className="text-sm text-blue-400">Marketplace</p>
+        <h1 className="mt-2 text-4xl font-semibold tracking-tight">Find an agent for anything.</h1>
+        <MarketplaceBrowser agents={agents} categories={categories} />
+      </main>
+    </>
+  );
+}
