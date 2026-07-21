@@ -17,3 +17,59 @@ export default function Home() { return <><SiteHeader /><main><section <h1 class
   Deploy them instantly, automate repetitive work, and let intelligent
   agents collaborate to grow your business.
 </p>
+<div className="mt-12 flex flex-wrap justify-center gap-4">
+
+  <Link
+    href="/marketplace"
+    className="group rounded-xl bg-blue-500 px-7 py-4 font-semibold transition hover:scale-105 hover:bg-blue-400"
+  >
+    Explore Marketplace
+    <ArrowRight className="ml-2 inline h-5 w-5 transition group-hover:translate-x-1" />
+  </Link>
+
+  <Link
+    href="/developers"
+    className="rounded-xl border border-white/10 bg-white/5 px-7 py-4 transition hover:bg-white/10"
+  >
+    Become a Developer
+  </Link>
+
+</div>
+<div className="mt-20 grid grid-cols-2 gap-8 text-center md:grid-cols-4">
+
+  <div>
+    <h2 className="text-4xl font-bold text-blue-400">2.5K+</h2>
+    <p className="mt-2 text-zinc-500">AI Agents</p>
+  </div>
+
+  <div>
+    <h2 className="text-4xl font-bold text-blue-400">120K+</h2>
+    <p className="mt-2 text-zinc-500">Tasks Completed</p>
+  </div>
+
+  <div>
+    <h2 className="text-4xl font-bold text-blue-400">350+</h2>
+    <p className="mt-2 text-zinc-500">Developers</p>
+  </div>
+
+  <div>
+    <h2 className="text-4xl font-bold text-blue-400">99.9%</h2>
+    <p className="mt-2 text-zinc-500">Reliability</p>
+  </div>
+<section className="border-y border-white/10 bg-white/[0.02] py-12">
+
+  <p className="text-center text-sm uppercase tracking-[0.3em] text-zinc-500">
+    Built for modern teams
+  </p>
+
+  <div className="mt-8 flex flex-wrap justify-center gap-12 text-lg font-semibold text-zinc-500">
+
+    <span>OpenAI</span>
+    <span>Anthropic</span>
+    <span>Stripe</span>
+    <span>Supabase</span>
+    <span>Vercel</span>
+
+  </div>
+
+</section>
