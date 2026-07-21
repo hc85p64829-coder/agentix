@@ -87,7 +87,7 @@ export function SiteHeader() {
               <Link href="/login" className="text-zinc-300 hover:text-white">
                 Log in
               </Link>
-              <Link href="/workspace" className="rounded-lg bg-white px-3.5 py-2 font-medium text-black hover:bg-zinc-200">
+              <Link href="/register" className="rounded-lg bg-white px-3.5 py-2 font-medium text-black hover:bg-zinc-200">
                 Start building <ArrowUpRight className="ml-1 inline h-3.5 w-3.5" />
               </Link>
             </>
