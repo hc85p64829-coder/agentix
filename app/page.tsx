@@ -4,4 +4,16 @@ import { SiteHeader } from "@/components/site-header";
 import { AgentCard } from "@/components/agent-card";
 import { agents } from "@/lib/agents";
 
-export default function Home() { return <><SiteHeader /><main><section className="mesh overflow-hidden border-b border-white/10"><div className="mx-auto max-w-7xl px-6 pb-24 pt-24 text-center md:pb-32 md:pt-32"><div className="mx-auto inline-flex items-center gap-2 rounded-full border border-blue-400/30 bg-blue-500/10 px-3 py-1 text-xs text-blue-300"><Sparkles className="h-3.5 w-3.5" /> The operating system for AI work</div><h1 className="mx-auto mt-7 max-w-4xl text-5xl font-semibold tracking-[-.06em] md:text-7xl">The best AI agents,<br/><span className="text-blue-400">ready to work.</span></h1><p className="mx-auto mt-7 max-w-xl text-lg leading-8 text-zinc-400">Discover specialist agents, deploy them in minutes, and give every team a force multiplier.</p><div className="mt-9 flex justify-center gap-3"><Link href="/marketplace" className="blue-glow rounded-lg bg-blue-500 px-5 py-3 text-sm font-medium hover:bg-blue-400">Explore marketplace <ArrowRight className="ml-1 inline h-4 w-4" /></Link><Link href="/developers" className="rounded-lg border border-white/15 px-5 py-3 text-sm text-zinc-300 hover:bg-white/5"><Play className="mr-1 inline h-4 w-4" /> Build an agent</Link></div><div className="mt-12 flex flex-wrap justify-center gap-x-7 gap-y-3 text-xs text-zinc-500"><span className="flex items-center gap-1.5"><Check className="h-3.5 w-3.5 text-blue-400" /> No code required</span><span className="flex items-center gap-1.5"><ShieldCheck className="h-3.5 w-3.5 text-blue-400" /> Enterprise controls</span><span className="flex items-center gap-1.5"><Check className="h-3.5 w-3.5 text-blue-400" /> Usage-based pricing</span></div></div></section><section className="mx-auto max-w-7xl px-6 py-20"><div className="flex items-end justify-between"><div><p className="text-sm text-blue-400">Featured agents</p><h2 className="mt-2 text-3xl font-semibold tracking-tight">Meet your new team.</h2></div><Link href="/marketplace" className="hidden text-sm text-zinc-400 hover:text-white sm:block">View all agents →</Link></div><div className="mt-9 grid gap-4 md:grid-cols-2 lg:grid-cols-3">{agents.slice(0,3).map(agent => <AgentCard key={agent.id} agent={agent} />)}</div></section></main><footer className="border-t border-white/10 px-6 py-8 text-center text-xs text-zinc-600">© 2026 Agentix, Inc. Built for the agentic era.</footer></> }
+export default function Home() { return <><SiteHeader /><main><section <h1 className="mx-auto mt-8 max-w-5xl text-6xl font-bold tracking-[-0.06em] leading-none md:text-8xl">
+  The Marketplace
+  <br />
+  <span className="bg-gradient-to-r from-blue-400 via-cyan-300 to-blue-500 bg-clip-text text-transparent">
+    for AI Agents
+  </span>
+</h1>
+
+<p className="mx-auto mt-8 max-w-3xl text-xl leading-9 text-zinc-400">
+  Discover powerful AI agents built by developers around the world.
+  Deploy them instantly, automate repetitive work, and let intelligent
+  agents collaborate to grow your business.
+</p>
